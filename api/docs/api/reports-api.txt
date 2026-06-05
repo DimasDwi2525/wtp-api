@@ -1,0 +1,151 @@
+REPORT DATA API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Catatan:
+Endpoint report mengembalikan JSON data saja. Frontend dapat memakai data.excel.sheets untuk membuat file Excel.
+Endpoint template export mengembalikan file .xlsx langsung memakai template resmi.
+
+
+Endpoint:
+GET /api/reports/monthly-consumption
+
+Kegunaan:
+Mengambil data Monthly Consumption untuk dashboard dan export Excel frontend.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- month: wajib, format YYYY-MM. Contoh 2026-05.
+
+Body:
+Tidak perlu.
+
+Contoh request:
+GET https://wtpkpapi.citasys.net/api/reports/monthly-consumption?month=2026-05
+Accept: application/json
+Authorization: Bearer <token>
+
+
+Endpoint:
+GET /api/reports/monthly-water-analysis
+
+Kegunaan:
+Mengambil data Monthly Water Analysis untuk dashboard dan export Excel frontend.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- month: wajib, format YYYY-MM. Contoh 2026-05.
+
+Body:
+Tidak perlu.
+
+Contoh request:
+GET https://wtpkpapi.citasys.net/api/reports/monthly-water-analysis?month=2026-05
+Accept: application/json
+Authorization: Bearer <token>
+
+
+Endpoint:
+GET /api/reports/daily-water-analysis
+
+Kegunaan:
+Mengambil data Daily Water Analysis untuk dashboard dan export Excel frontend.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- date: wajib, format YYYY-MM-DD. Contoh 2026-05-15.
+
+Body:
+Tidak perlu.
+
+Contoh request:
+GET https://wtpkpapi.citasys.net/api/reports/daily-water-analysis?date=2026-05-15
+Accept: application/json
+Authorization: Bearer <token>
+
+
+Format data Excel:
+data.excel.filename berisi nama file rekomendasi.
+data.excel.sheets berisi daftar sheet.
+Setiap sheet punya:
+- name
+- columns
+- rows
+
+
+Endpoint:
+GET /api/reports/water-monthly-template-export
+
+Kegunaan:
+Download file Excel report bulanan memakai template asli Resume Monthly Report For Water Quantity and Quality.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+Query params:
+- month: wajib, format YYYY-MM. Contoh 2026-05.
+
+Body:
+Tidak perlu.
+
+Contoh request:
+GET https://wtpkpapi.citasys.net/api/reports/water-monthly-template-export?month=2026-05
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+Catatan:
+- Output berupa file .xlsx.
+- Layout, merge cell, header, dan style mengikuti template.
+- Sheet bulanan berisi Resume (quality), Resume (quantity), sheet tanggal selama bulan dipilih, RUNING HOURS, dan Running Hours.
+
+
+Endpoint:
+GET /api/reports/water-daily-template-export
+
+Kegunaan:
+Download file Excel report harian memakai sheet harian dari template asli.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+Query params:
+- date: wajib, format YYYY-MM-DD. Contoh 2026-05-15.
+
+Body:
+Tidak perlu.
+
+Contoh request:
+GET https://wtpkpapi.citasys.net/api/reports/water-daily-template-export?date=2026-05-15
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+Catatan:
+- Output berupa file .xlsx.
+- File harian hanya menampilkan sheet tanggal yang dipilih.

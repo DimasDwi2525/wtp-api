@@ -1,0 +1,161 @@
+RECOMMENDATION API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Default headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Default headers untuk PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Catatan:
+- Recommendation result dibuat oleh Recommendation Rule Engine dari monitoring event.
+- Rules awal dibuat lewat seeder, bukan CRUD admin.
+- Label saat ini adalah best practice/draft recommendation, bukan SOP final lapangan.
+- Semua action membutuhkan konfirmasi manusia.
+
+
+1. LIST RECOMMENDATIONS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations?page=1&per_page=10&status=open
+
+Kegunaan:
+Melihat daftar rekomendasi action dari engine.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, open, acknowledged, resolved, dismissed.
+- priority: opsional, low, medium, high, critical.
+- area: opsional.
+- parameter: opsional.
+
+Body:
+Tidak perlu.
+
+
+2. LATEST RECOMMENDATIONS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations/latest
+
+Kegunaan:
+Melihat 10 rekomendasi terbaru.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+3. RECOMMENDATION SUMMARY
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations/summary
+
+Kegunaan:
+Melihat ringkasan rekomendasi berdasarkan status dan priority.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+4. DETAIL RECOMMENDATION
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations/1
+
+Kegunaan:
+Melihat detail satu rekomendasi.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+5. ACKNOWLEDGE RECOMMENDATION
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations/1/acknowledge
+
+Kegunaan:
+Menandai rekomendasi sudah dilihat atau diterima untuk review.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+6. RESOLVE RECOMMENDATION
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/recommendations/1/resolve
+
+Kegunaan:
+Menandai rekomendasi sudah selesai ditindaklanjuti.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.

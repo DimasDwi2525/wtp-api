@@ -1,0 +1,132 @@
+BEST PRACTICE AI EXPLANATIONS API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Tujuan:
+Endpoint ini digunakan untuk membaca default action guidance dari Template Explanation Provider dan, jika AI Agent sudah diaktifkan, membuat request AI explanation untuk best practice recommendation.
+
+Auth:
+Semua endpoint membutuhkan JWT.
+
+Default headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Default headers untuk POST:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+
+1. LIST EXPLANATIONS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}/ai-explanations
+
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, pending, running, completed, failed.
+
+Contoh:
+GET https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/ai-explanations?status=completed
+
+Body:
+Tidak perlu.
+
+Catatan:
+Data completed dapat berasal dari:
+- template-provider-v1: default action guidance otomatis, tidak memakai token AI.
+- OpenAI/AI Agent model: hanya saat AI Agent sudah diaktifkan dan request manual diproses worker.
+
+
+2. REQUEST AI AGENT EXPLANATION
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}/ai-explanations/run
+
+Kegunaan:
+Membuat request AI Agent explanation berstatus pending.
+
+Default:
+Endpoint ini nonaktif jika BEST_PRACTICE_AI_AGENT_ENABLED=false.
+Saat nonaktif, frontend tidak perlu menampilkan tombol AI Analysis.
+
+Body raw JSON:
+{
+  "language": "id",
+  "audience": "operator",
+  "force": false
+}
+
+Rules:
+- language opsional, id atau en.
+- audience opsional, operator, chemist, supervisor.
+- force opsional, boolean.
+
+Catatan:
+Endpoint ini tidak langsung memanggil OpenAI. Processing dilakukan oleh command worker.
+Gunakan endpoint ini hanya untuk AI Agent sungguhan. Untuk template guidance standar, sistem membuat explanation otomatis saat best practice recommendation dibuat.
+
+
+3. PROCESS AI AGENT EXPLANATIONS COMMAND
+
+Command:
+php artisan best-practice:process-ai-explanations
+
+Options:
+- --limit=10
+- --id=123
+- --force
+
+Contoh:
+php artisan best-practice:process-ai-explanations --limit=5
+
+
+STATUS
+
+pending:
+Request dibuat dan menunggu diproses.
+
+running:
+Sedang diproses worker.
+
+completed:
+AI explanation berhasil dibuat.
+
+failed:
+AI explanation gagal diproses.
+
+
+4. TEMPLATE EXPLANATION PROVIDER
+
+Kegunaan:
+Membuat default explanation otomatis tanpa OpenAI/API token.
+
+Trigger:
+Saat command berikut membuat best practice recommendation:
+
+php artisan best-practice:generate-recommendations
+
+Config:
+BEST_PRACTICE_TEMPLATE_EXPLANATION_ENABLED=true
+BEST_PRACTICE_TEMPLATE_MODEL=template-provider-v1
+BEST_PRACTICE_AI_AGENT_ENABLED=false
+
+Output field:
+- risk_summary
+- explanation
+- suggested_action
+- operator_steps_json
+- source_context_json
+- ai_response_json
+
+Catatan UX:
+Sebelum AI Agent aktif, UI sebaiknya menampilkan action guidance dari endpoint GET dan tidak menampilkan tombol AI Analysis.

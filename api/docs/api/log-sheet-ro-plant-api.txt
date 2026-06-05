@@ -1,0 +1,60 @@
+LOG SHEET RO PLANT API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/ro-plant
+- GET /api/log-sheets/ro-plant/{id}
+- POST /api/log-sheets/ro-plant
+- PUT /api/log-sheets/ro-plant/{id}
+- DELETE /api/log-sheets/ro-plant/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- shift: optional, Shift Pagi, Shift Siang, Shift Malam
+- lokasi: optional, must exist in master_standard_ro.loc_id
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-15 08:00:00",
+  "shift": "Shift 1",
+  "lokasi": "RO001",
+  "ph": 7.1,
+  "cond": 12.3,
+  "th": 10.2,
+  "cah": 1.5,
+  "mgh": 1.2,
+  "t_alk": 8.4,
+  "t_cl": 4.2,
+  "iron": 0.1,
+  "frc": 0.3,
+  "turbidity": 1.1
+}
+
+Update body example:
+{
+  "shift": "Shift 2",
+  "ph": 7.2,
+  "turbidity": 1.3
+}
+
+Notes:
+- lokasi is required for create.
+- operator_name is filled from the logged-in user's full_name.
+- Shift 1, Shift 2, and Shift 3 are stored as Shift Pagi, Shift Siang, and Shift Malam.
+- GET list/detail includes location_name from master_standard_ro.

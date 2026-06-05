@@ -1,0 +1,48 @@
+WTPKP Log Sheets API
+
+Base URL:
+- /api
+
+Authentication:
+- POST /api/auth/register is public and creates a user with username/password.
+- POST /api/auth/login is public.
+- Login uses username and password.
+- Protected endpoints require Authorization: Bearer <token>.
+- POST /api/auth/logout revokes the active JWT until it expires.
+- For log sheet create/update endpoints, operator_name is filled automatically from the logged-in user's full_name.
+- For log sheets with shift, API accepts Shift 1, Shift 2, and Shift 3, then stores them as Shift Pagi, Shift Siang, and Shift Malam.
+- GET list/detail responses for log sheets with lokasi include location_name from master data. Create/update still uses lokasi as the location code.
+- WTP lokasi must match master_locations.location_code.
+- RO Plant lokasi must match master_standard_ro.loc_id.
+- RO Process lokasi must match master_standard_ro_process.loc_id.
+- Pressure log sheet location_code must match master_locations.location_code.
+- GET /api/masters/locations, GET /api/masters/standard-ro, and GET /api/masters/standard-ro-process return master references for log sheets.
+- GET /api/summaries/wtp, GET /api/summaries/ro-process, and GET /api/summaries/wwtp-ol return 7-day dashboard summaries.
+- GET /api/reports/monthly-consumption, GET /api/reports/monthly-water-analysis, and GET /api/reports/daily-water-analysis return report JSON including data.excel for frontend-generated Excel files.
+
+Standard response:
+- success: boolean
+- message: string
+- data: object|array|null
+- meta: object|null
+- errors: object|null
+
+Log input endpoints:
+- wtp
+- ro-plant
+- ro-process
+- wwtp-ol
+- chemical-usage
+- coal-sieve
+- condenser
+- mb-running-data
+- ro-pump-running-hours
+- swro-uf-pressure
+- bwro-pressure
+- water-production
+
+Notes:
+- List endpoints are paginated.
+- POST and PUT are validated before database writes.
+- Tables are PostgreSQL-friendly snake_case versions of the SQL Server schema in databasetable.txt.
+- Configure the database through .env using DB_CONNECTION=pgsql and DB_DATABASE=wtpkp.

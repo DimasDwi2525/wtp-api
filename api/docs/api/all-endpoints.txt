@@ -1,0 +1,1538 @@
+ALL API ENDPOINTS - WTPKP PRODUCTION
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Panduan ini dibuat untuk tes via Postman.
+
+Default headers untuk request JSON:
+Accept: application/json
+Content-Type: application/json
+
+Header tambahan untuk endpoint yang butuh login:
+Authorization: Bearer <token>
+
+Urutan penggunaan paling umum:
+1. Register user jika belum ada.
+2. Login pakai username dan password.
+3. Ambil token dari response login.
+4. Pakai token di header Authorization untuk akses endpoint data.
+5. Logout jika token sudah tidak dipakai.
+
+Catatan penting:
+- Login memakai username, bukan email.
+- operator_name untuk data logsheet otomatis memakai full_name user yang sedang login.
+- Jangan kirim operator_name saat create/update lewat API, kecuali benar-benar perlu override data lama.
+- Response GET logsheet yang punya field lokasi akan menambahkan location_name dari tabel master yang sesuai. Input create/update tetap memakai lokasi sebagai kode lokasi.
+- Input lokasi pada WTP harus ada di master_locations.location_code.
+- Input lokasi pada RO Plant harus ada di master_standard_ro.loc_id.
+- Input lokasi pada RO Process harus ada di master_standard_ro_process.loc_id.
+- Input location_code pada logsheet pressure harus memakai kode yang sudah ada di master_locations.location_code.
+- Endpoint list selalu pagination.
+- Recommendation endpoint berisi best practice/draft action, bukan SOP final lapangan.
+- Query pagination umum: page dan per_page.
+- Maksimal per_page adalah 100.
+- Di Postman, pilih Body > raw > JSON untuk endpoint POST dan PUT.
+
+
+1. HEALTH CHECK
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/health
+
+Kegunaan:
+Cek apakah API hidup.
+
+Butuh token:
+Tidak.
+
+Headers:
+Accept: application/json
+
+Body:
+Tidak perlu.
+
+
+2. REGISTER USER
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/auth/register
+
+Kegunaan:
+Membuat user baru untuk login aplikasi/API.
+
+Butuh token:
+Tidak.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+
+Body raw JSON:
+{
+  "username": "operator",
+  "password": "secret-password",
+  "full_name": "Operator A",
+  "email": "operator@example.com"
+}
+
+Rules:
+- username wajib.
+- password wajib, minimal 6 karakter.
+- full_name wajib.
+- email opsional.
+- Jika email tidak dikirim, sistem membuat email internal otomatis.
+
+
+3. LOGIN
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/auth/login
+
+Kegunaan:
+Login dan mendapatkan token.
+
+Butuh token:
+Tidak.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+
+Body raw JSON:
+{
+  "username": "operator",
+  "password": "secret-password"
+}
+
+Cara pakai token:
+Ambil token dari response login, lalu kirim di header endpoint berikutnya:
+Authorization: Bearer <token>
+
+
+4. CURRENT USER
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/auth/me
+
+Kegunaan:
+Melihat user yang sedang login berdasarkan token.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+5. LOGOUT
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/auth/logout
+
+Kegunaan:
+Logout dan revoke token.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+6. MASTER DATA LIST
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/masters/locations
+https://wtpkpapi.citasys.net/api/masters/standard-ro
+https://wtpkpapi.citasys.net/api/masters/standard-ro-process
+
+Kegunaan:
+Mengambil data master referensi untuk logsheet per endpoint.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+Endpoint:
+- GET /api/masters/locations untuk master_locations
+- GET /api/masters/standard-ro untuk master_standard_ro
+- GET /api/masters/standard-ro-process untuk master_standard_ro_process
+
+
+7. SUMMARY DATA
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/summaries/wtp?lokasi=LOC001
+https://wtpkpapi.citasys.net/api/summaries/ro-process?param=pH
+https://wtpkpapi.citasys.net/api/summaries/wwtp-ol
+
+Kegunaan:
+Mengambil data summary trend 7 hari terakhir untuk dashboard.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- /api/summaries/wtp: lokasi opsional, default LOC001, harus ada di master_locations.
+- /api/summaries/ro-process: param opsional, isi pH atau Cond, default pH.
+- /api/summaries/wwtp-ol: tidak perlu query params.
+
+Body:
+Tidak perlu.
+
+
+8. REPORT DATA
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/reports/monthly-consumption?month=2026-05
+https://wtpkpapi.citasys.net/api/reports/monthly-water-analysis?month=2026-05
+https://wtpkpapi.citasys.net/api/reports/daily-water-analysis?date=2026-05-15
+https://wtpkpapi.citasys.net/api/reports/water-monthly-template-export?month=2026-05
+https://wtpkpapi.citasys.net/api/reports/water-daily-template-export?date=2026-05-15
+
+Kegunaan:
+Mengambil data report untuk dashboard, export Excel frontend, dan download Excel template resmi.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- monthly-consumption: month wajib, format YYYY-MM.
+- monthly-water-analysis: month wajib, format YYYY-MM.
+- daily-water-analysis: date wajib, format YYYY-MM-DD.
+- water-monthly-template-export: month wajib, format YYYY-MM.
+- water-daily-template-export: date wajib, format YYYY-MM-DD.
+
+Body:
+Tidak perlu.
+
+Catatan:
+Backend hanya mengembalikan data JSON. Frontend dapat membuat Excel dari data.excel.sheets.
+Endpoint water-monthly-template-export dan water-daily-template-export mengembalikan file .xlsx langsung.
+
+Contoh request download template bulanan:
+GET https://wtpkpapi.citasys.net/api/reports/water-monthly-template-export?month=2026-05
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+Contoh request download template harian:
+GET https://wtpkpapi.citasys.net/api/reports/water-daily-template-export?date=2026-05-15
+Accept: application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+Authorization: Bearer <token>
+
+
+9. DAFTAR ENDPOINT LOG INPUT
+
+Method:
+GET
+
+URL endpoint:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant
+https://wtpkpapi.citasys.net/api/log-sheets/ro-process
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage
+https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve
+https://wtpkpapi.citasys.net/api/log-sheets/condenser
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours
+https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure
+https://wtpkpapi.citasys.net/api/log-sheets/water-production
+
+Kegunaan:
+Melihat data log input dengan pagination.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Params tab di Postman:
+- page: nomor halaman, contoh 1.
+- per_page: jumlah data per halaman, contoh 10.
+- filter sesuai jenis log, contoh log_date, shift, lokasi, operator_name, location_code, unit_name.
+
+Contoh URL list WTP:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp?page=1&per_page=10
+
+Contoh URL filter WTP by lokasi:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp?per_page=10&lokasi=LOC001
+
+Contoh URL filter Chemical Usage by tanggal:
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage?log_date=2026-05-13
+
+Body:
+Tidak perlu.
+
+Catatan response:
+Untuk log yang punya field lokasi, response tetap menampilkan lokasi sebagai kode dan menambahkan location_name dari tabel master yang sesuai.
+
+
+10. DETAIL DATA LOG INPUT
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-process/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/condenser/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/water-production/{id}
+
+Contoh URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+
+Kegunaan:
+Melihat satu data berdasarkan id.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+Catatan response:
+Untuk log yang punya field lokasi, response tetap menampilkan lokasi sebagai kode dan menambahkan location_name dari tabel master yang sesuai.
+
+
+11. CREATE DATA LOG INPUT
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant
+https://wtpkpapi.citasys.net/api/log-sheets/ro-process
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage
+https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve
+https://wtpkpapi.citasys.net/api/log-sheets/condenser
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours
+https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure
+https://wtpkpapi.citasys.net/api/log-sheets/water-production
+
+Contoh URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp
+
+Kegunaan:
+Menambah data baru pada log input.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Catatan:
+- Untuk logsheet, operator_name otomatis dari full_name user login.
+- Body harus berisi field yang valid sesuai jenis log.
+- Field shift menerima Shift 1, Shift 2, atau Shift 3. API menyimpan nilai tersebut sebagai Shift Pagi, Shift Siang, atau Shift Malam agar konsisten dengan data lama.
+- Field lokasi harus memakai kode dari tabel master sesuai jenis log.
+- WTP memakai master_locations.location_code.
+- RO Plant memakai master_standard_ro.loc_id.
+- RO Process memakai master_standard_ro_process.loc_id.
+- Field location_code pada logsheet pressure memakai master_locations.location_code.
+
+Contoh Body raw JSON untuk WTP:
+{
+  "log_date": "2026-05-13 08:00:00",
+  "shift": "Shift 1",
+  "lokasi": "LOC001",
+  "ph": 7.1,
+  "cond": 12.3,
+  "tds": 10.2,
+  "sio2": 10.2
+}
+
+Contoh Body raw JSON untuk Chemical Usage:
+{
+  "log_date": "2026-05-13",
+  "pac": 10.5,
+  "poly": 2.25,
+  "bio_pre": 1
+}
+
+
+12. UPDATE DATA LOG INPUT
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-process/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/condenser/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/water-production/{id}
+
+Contoh URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+
+Kegunaan:
+Update data berdasarkan id.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Catatan:
+- Minimal kirim satu field yang valid.
+- Field yang tidak dikirim tidak berubah.
+- Untuk logsheet, operator_name akan otomatis memakai full_name user login ketika update.
+- Field shift menerima Shift 1, Shift 2, atau Shift 3. API menyimpan nilai tersebut sebagai Shift Pagi, Shift Siang, atau Shift Malam agar konsisten dengan data lama.
+- Field lokasi harus memakai kode dari tabel master sesuai jenis log. Field location_code pada logsheet pressure memakai master_locations.location_code.
+
+Contoh Body raw JSON:
+{
+  "ph": 7.2,
+  "cond": 13.1
+}
+
+
+13. DELETE DATA LOG INPUT
+
+Method:
+DELETE
+
+URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-plant/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-process/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/condenser/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure/{id}
+https://wtpkpapi.citasys.net/api/log-sheets/water-production/{id}
+
+Contoh URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+
+Kegunaan:
+Menghapus data berdasarkan id.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Body:
+Tidak perlu.
+
+
+DAFTAR DATA MASTER DAN AUTH
+
+allowed-domains
+Primary id: domain_id
+Fields:
+- domain_name
+
+roles
+Primary id: role_id
+Fields:
+- role_name
+
+users
+Primary id: user_id
+Fields:
+- username
+- email
+- full_name
+- role_id
+- created_at
+
+user-auth
+Primary id: user_id
+Fields:
+- user_id
+- password_hash
+- salt
+
+master-locations
+Primary id: location_code
+Fields:
+- location_code
+- location_name
+- ph_min
+- ph_max
+- cond_max
+- tds_max
+- p_alk_max
+- m_alk_max
+- th_max
+- sio2_max
+- po4_max
+
+master-standard-ro
+Primary id: loc_id
+Fields:
+- loc_id
+- location_name
+- ph_min
+- ph_max
+- cond_max
+- th_max
+- cah_max
+- mgh_max
+- t_alk_max
+- t_cl_max
+- iron_max
+- frc_max
+- turb_max
+
+master-standard-ro-process
+Primary id: loc_id
+Fields:
+- loc_id
+- location_name
+- ph_min
+- ph_max
+- cond_max
+- sio2_max
+- turb_max
+- temp_max
+
+
+LOG INPUT YANG TERSEDIA
+
+wtp
+Primary id: log_id
+Filters:
+- log_date
+- shift
+- lokasi
+- operator_name
+Fields:
+- log_date
+- shift
+- lokasi
+- location_name (GET only, dari master_locations)
+- ph
+- cond
+- th
+- tds
+- p_alk
+- m_alk
+- sio2
+- po4
+- frc
+- turbidity
+
+ro-plant
+Primary id: log_id
+Filters:
+- log_date
+- shift
+- lokasi
+- operator_name
+Fields:
+- log_date
+- shift
+- lokasi
+- location_name (GET only, dari master_standard_ro)
+- ph
+- cond
+- th
+- cah
+- mgh
+- t_alk
+- t_cl
+- iron
+- frc
+- turbidity
+
+ro-process
+Primary id: log_id
+Filters:
+- log_date
+- shift
+- lokasi
+- operator_name
+Fields:
+- log_date
+- shift
+- lokasi
+- location_name (GET only, dari master_standard_ro_process)
+- ph
+- cond
+- th
+- cah
+- mgh
+- t_alk
+- t_cl
+- sio2
+- frc
+- turbidity
+- temp
+- coc
+
+wwtp-ol
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+- unit_name
+Fields:
+- log_date
+- input_time
+- unit_name
+- cu
+- zn
+- cr
+- tss
+- fe
+- po5
+
+chemical-usage
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+Fields:
+- log_date
+- input_time
+- pac
+- poly
+- bio_pre
+- bio_ro
+- cl2_sgr
+- ro_ant
+- naoh
+- hcl
+- tsp
+- o2_sgr
+- nh3
+- biocide
+- bio_acw_kgs
+- tsp_acw_kgs
+- naoh_acw_kgs
+- bio_mcw_kgs
+- ctscale_mcw_kgs
+- pac_wwtp_kgs
+- poly_wwtp_kgs
+- bio_wwtp_kgs
+
+coal-sieve
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+Fields:
+- log_date
+- input_time
+- size_above_10mm
+- size_6mm_10mm
+- size_4mm_6mm
+- size_below_4mm
+- total_percentage
+
+condenser
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+- unit_name
+Fields:
+- log_date
+- input_time
+- unit_name
+- inlet_pres
+- outlet_pres
+- delta_p
+- approach_mcw
+- range_mcw
+- inlet_temp
+- outlet_temp
+- delta_t
+- vacuum_pres
+- acw_in_temp
+- acw_out_temp
+- acw_range
+- acw_approach
+
+mb-running-data
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+Fields:
+- log_date
+- input_time
+- mb_i
+- mb_ii
+- mb_i_obr_m3
+- mb_2_obr_m3
+- rg_std_mb
+- last_obr_m3
+
+ro-pump-running-hours
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+Fields:
+- log_date
+- input_time
+- intake_val
+- mmf_bw
+- mmf_fp
+- dtr_dea
+- dtr_drain
+- swro1_hp1
+- swro2_hp2
+- acw_val
+- raw_tr
+- mcw_val
+
+swro-uf-pressure
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+- location_code
+Fields:
+- log_date
+- input_time
+- location_code
+- inlet_pres
+- outlet_pres
+- delta_p
+- prod_pres
+- prod_flow
+- reject_m3
+- permeate_avg_m3
+
+bwro-pressure
+Primary id: log_id
+Filters:
+- log_date
+- operator_name
+- location_code
+Fields:
+- log_date
+- input_time
+- location_code
+- inlet_pres_1
+- inlet_pres_2
+- outlet_pres
+- delta_p
+- prod_pres
+- reject_m3
+- permit_m3
+
+water-production
+Primary id: log_id
+Filters:
+- log_date
+- shift
+- operator_name
+Fields:
+- log_date
+- shift
+- dm_prod
+- dm_cons
+- dm_stock_mtr
+- dm_stock_m3_calc
+- dm_stock_m3_actual
+- drain_to_deaerator
+- fresh_prod
+- fresh_cons
+- fresh_stock_mtr
+- fresh_stock_m3
+- raw_cons_wtp
+- rw_storage_mtr
+- rw_storage_m3
+- aux_ct_basin_mtr
+- aux_ct_basin_m3
+- main_ct_basin_mtr
+- main_ct_basin_m3
+- drain_tank_mtr
+- drain_tank_m3
+- deaerator_mm
+- deaerator_m3
+- input_time_dm
+- input_time_fw
+- input_time_ro
+- input_time_other
+
+
+CONTOH PAKAI PER LOG INPUT
+
+Semua contoh GET memakai header:
+Accept: application/json
+Authorization: Bearer <token>
+
+Semua contoh POST/PUT memakai header:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+WTP:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/wtp?page=1&per_page=10&lokasi=LOC001
+- POST https://wtpkpapi.citasys.net/api/log-sheets/wtp
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+- Body POST: {"log_date":"2026-05-13 08:00:00","shift":"Shift 1","lokasi":"LOC001","ph":7.1,"cond":12.3,"tds":10.2}
+- Detail docs: docs/api/log-sheet-wtp-api.txt
+
+RO Plant:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/ro-plant?page=1&per_page=10&lokasi=RO001
+- POST https://wtpkpapi.citasys.net/api/log-sheets/ro-plant
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/ro-plant/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/ro-plant/1
+- Body POST: {"log_date":"2026-05-15 08:00:00","shift":"Shift 1","lokasi":"RO001","ph":7.1,"cond":12.3,"th":10.2}
+- Detail docs: docs/api/log-sheet-ro-plant-api.txt
+
+RO Process:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/ro-process?page=1&per_page=10&lokasi=PROC01
+- POST https://wtpkpapi.citasys.net/api/log-sheets/ro-process
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/ro-process/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/ro-process/1
+- Body POST: {"log_date":"2026-05-15 08:00:00","shift":"Shift 1","lokasi":"PROC01","ph":7.1,"cond":12.3,"sio2":3.2}
+- Detail docs: docs/api/log-sheet-ro-process-api.txt
+
+WWTP O/L:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol?page=1&per_page=10&unit_name=LOC029
+- POST https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol/1
+- Body POST: {"log_date":"2026-05-13","input_time":"2026-05-13 08:00:00","unit_name":"LOC029","cu":1.2,"zn":2.3,"tss":4.5}
+- Detail docs: docs/api/log-sheet-wwtp-ol-api.txt
+
+Chemical Usage:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage?page=1&per_page=10&log_date=2026-05-13
+- POST https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage/1
+- Body POST: {"log_date":"2026-05-13","pac":10.5,"poly":2.25,"bio_pre":1}
+- Detail docs: docs/api/log-sheet-chemical-usage-api.txt
+
+Coal Sieve:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve?page=1&per_page=10&log_date=2026-05-13
+- POST https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/coal-sieve/1
+- Body POST: {"log_date":"2026-05-13","size_above_10mm":10.5,"size_6mm_10mm":20.25,"total_percentage":100}
+- Detail docs: docs/api/log-sheet-coal-sieve-api.txt
+
+Condenser:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/condenser?page=1&per_page=10&unit_name=UNIT%201
+- POST https://wtpkpapi.citasys.net/api/log-sheets/condenser
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/condenser/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/condenser/1
+- Body POST: {"log_date":"2026-05-13","unit_name":"UNIT 1","inlet_pres":1.1,"outlet_pres":1,"delta_p":0.1}
+- Detail docs: docs/api/log-sheet-condenser-api.txt
+
+MB Running Data:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data?page=1&per_page=10&log_date=2026-05-13
+- POST https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data/1
+- Body POST: {"log_date":"2026-05-13","mb_i":10,"mb_ii":11,"last_obr_m3":"2026-05-13 08:00"}
+- Detail docs: docs/api/log-sheet-mb-running-data-api.txt
+
+RO Pump Running Hours:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours?page=1&per_page=10&log_date=2026-05-13
+- POST https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours/1
+- Body POST: {"log_date":"2026-05-13","intake_val":"OPEN","mmf_bw":10,"mmf_fp":11,"raw_tr":"RAW-1"}
+- Detail docs: docs/api/log-sheet-ro-pump-running-hours-api.txt
+
+SWRO UF Pressure:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure?page=1&per_page=10&location_code=LOC001
+- POST https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/swro-uf-pressure/1
+- Body POST: {"log_date":"2026-05-13","location_code":"LOC001","inlet_pres":1.1,"outlet_pres":1,"delta_p":0.1}
+- Detail docs: docs/api/log-sheet-swro-uf-pressure-api.txt
+
+BWRO Pressure:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure?page=1&per_page=10&location_code=LOC001
+- POST https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure/1
+- Body POST: {"log_date":"2026-05-13","location_code":"LOC001","inlet_pres_1":1.1,"inlet_pres_2":1.2,"outlet_pres":1}
+- Detail docs: docs/api/log-sheet-bwro-pressure-api.txt
+
+Water Production:
+- GET https://wtpkpapi.citasys.net/api/log-sheets/water-production?page=1&per_page=10&shift=Shift%20Pagi
+- POST https://wtpkpapi.citasys.net/api/log-sheets/water-production
+- PUT https://wtpkpapi.citasys.net/api/log-sheets/water-production/1
+- DELETE https://wtpkpapi.citasys.net/api/log-sheets/water-production/1
+- Body POST: {"log_date":"2026-05-13 08:00:00","shift":"Shift 1","dm_prod":10,"dm_cons":11,"raw_cons_wtp":20}
+- Detail docs: docs/api/log-sheet-water-production-api.txt
+
+
+CONTOH CEPAT DI POSTMAN
+
+Login:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/auth/login
+Headers:
+Accept: application/json
+Content-Type: application/json
+Body raw JSON:
+{
+  "username": "operator",
+  "password": "secret-password"
+}
+
+Ambil data WTP:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/log-sheets/wtp?per_page=10
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Ambil master locations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/masters/locations
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+Tidak perlu.
+Body:
+Tidak perlu.
+
+Ambil master standard RO:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/masters/standard-ro
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+Tidak perlu.
+Body:
+Tidak perlu.
+
+Ambil master standard RO process:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/masters/standard-ro-process
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+Tidak perlu.
+Body:
+Tidak perlu.
+
+Ambil summary WTP:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/summaries/wtp?lokasi=LOC001
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- lokasi: opsional, default LOC001.
+Body:
+Tidak perlu.
+
+Ambil summary RO process:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/summaries/ro-process?param=Cond
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- param: opsional, pH atau Cond.
+Body:
+Tidak perlu.
+
+Ambil summary WWTP O/L:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/summaries/wwtp-ol
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+Tidak perlu.
+Body:
+Tidak perlu.
+
+Ambil report Monthly Consumption:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/reports/monthly-consumption?month=2026-05
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- month: wajib, format YYYY-MM.
+Body:
+Tidak perlu.
+
+Ambil report Monthly Water Analysis:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/reports/monthly-water-analysis?month=2026-05
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- month: wajib, format YYYY-MM.
+Body:
+Tidak perlu.
+
+Ambil report Daily Water Analysis:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/reports/daily-water-analysis?date=2026-05-15
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- date: wajib, format YYYY-MM-DD.
+Body:
+Tidak perlu.
+
+Tambah data WTP:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/log-sheets/wtp
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Catatan:
+Nilai shift yang diterima: Shift 1, Shift 2, Shift 3.
+Nilai shift yang disimpan: Shift Pagi, Shift Siang, Shift Malam.
+Nilai lokasi harus memakai location_code yang sudah ada di master_locations.
+Body raw JSON:
+{
+  "log_date": "2026-05-13 08:00:00",
+  "shift": "Shift 1",
+  "lokasi": "LOC001",
+  "ph": 7.1,
+  "cond": 12.3,
+  "sio2": 10.2
+}
+
+Tambah data RO Plant:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/log-sheets/ro-plant
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Catatan:
+Nilai lokasi harus memakai loc_id yang sudah ada di master_standard_ro.
+Body raw JSON:
+{
+  "log_date": "2026-05-15 08:00:00",
+  "shift": "Shift 1",
+  "lokasi": "RO001",
+  "ph": 7.1,
+  "cond": 12.3,
+  "th": 10.2,
+  "cah": 1.5,
+  "mgh": 1.2,
+  "t_alk": 8.4,
+  "t_cl": 4.2,
+  "iron": 0.1,
+  "frc": 0.3,
+  "turbidity": 1.1
+}
+
+Update data WTP:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/log-sheets/wtp/1
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body raw JSON:
+{
+  "shift": "Shift 2",
+  "ph": 7.2
+}
+
+
+14. AGENT HYBRID MONITORING
+
+Kegunaan:
+Monitoring realtime murah dengan Laravel rule engine dan request AI analysis manual/scheduled tanpa memanggil AI langsung dari frontend.
+
+Butuh token:
+Ya.
+
+Default headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Default headers untuk POST/PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoint:
+- GET /api/agent/monitoring/events
+- GET /api/agent/monitoring/events/latest
+- GET /api/agent/monitoring/events/summary
+- PUT /api/agent/monitoring/events/{id}/acknowledge
+- GET /api/agent/reports
+- POST /api/agent/reports
+- GET /api/agent/reports/latest
+- GET /api/agent/reports/{id}
+- GET /api/agent/memories
+- POST /api/agent/memories
+- GET /api/agent/health-summary
+- POST /api/agent/analysis/run
+- GET /api/agent/analysis/requests
+- GET /api/agent/analysis/requests/{id}
+
+Contoh list monitoring events:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/monitoring/events?page=1&per_page=10&status=critical
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, normal, warning, critical, missing, outlier.
+- severity: opsional, low, medium, high, critical.
+- area: opsional.
+- parameter: opsional.
+- date_from: opsional, format YYYY-MM-DD.
+- date_to: opsional, format YYYY-MM-DD.
+- is_acknowledged: opsional, true atau false.
+Body:
+Tidak perlu.
+
+Contoh acknowledge monitoring event:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/agent/monitoring/events/1/acknowledge
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh list agent reports:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/reports?page=1&per_page=10&report_type=daily
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- report_type: opsional.
+- status: opsional, normal, warning, critical.
+- period_start: opsional, format YYYY-MM-DD.
+- period_end: opsional, format YYYY-MM-DD.
+Body:
+Tidak perlu.
+
+Contoh create agent report:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/agent/reports
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body raw JSON:
+{
+  "report_type": "daily",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-01",
+  "status": "warning",
+  "summary": "Beberapa parameter membutuhkan review.",
+  "payload_json": {
+    "findings": [],
+    "recommended_actions": []
+  },
+  "generated_by": "codex"
+}
+
+Contoh list agent memories:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/memories?page=1&per_page=10&memory_type=observation
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- memory_type: opsional, rule, observation, preference, process_note.
+- memory_key: opsional.
+Body:
+Tidak perlu.
+
+Contoh create agent memory:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/agent/memories
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body raw JSON:
+{
+  "memory_key": "boiler_silica_watch",
+  "memory_type": "observation",
+  "content": "Silica trend should be watched closely during boiler risk analysis.",
+  "metadata_json": {
+    "area": "Boiler"
+  }
+}
+
+Contoh health summary:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/health-summary
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh request AI analysis:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/agent/analysis/run
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body raw JSON:
+{
+  "report_type": "daily",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-01",
+  "mode": "manual"
+}
+
+Contoh list analysis requests:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/analysis/requests?page=1&per_page=10&status=pending
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, pending, running, completed, failed, cancelled.
+- report_type: opsional.
+Body:
+Tidak perlu.
+
+Contoh detail analysis request:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/agent/analysis/requests/1
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Command worker untuk memproses request pending:
+php artisan agent:process-analysis-requests
+
+Contoh command dengan limit:
+php artisan agent:process-analysis-requests --limit=5
+
+Contoh command satu request:
+php artisan agent:process-analysis-requests --id=1
+
+
+15. RECOMMENDATIONS
+
+Kegunaan:
+Melihat rekomendasi action dari Recommendation Rule Engine.
+
+Butuh token:
+Ya.
+
+Endpoint:
+- GET /api/recommendations
+- GET /api/recommendations/latest
+- GET /api/recommendations/summary
+- GET /api/recommendations/{id}
+- PUT /api/recommendations/{id}/acknowledge
+- PUT /api/recommendations/{id}/resolve
+
+Contoh list recommendations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/recommendations?page=1&per_page=10&status=open
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, open, acknowledged, resolved, dismissed.
+- priority: opsional, low, medium, high, critical.
+- area: opsional.
+- parameter: opsional.
+Body:
+Tidak perlu.
+
+Contoh acknowledge recommendation:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/recommendations/1/acknowledge
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh resolve recommendation:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/recommendations/1/resolve
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+
+16. BEST PRACTICE RECOMMENDATIONS
+
+Kegunaan:
+Melihat rekomendasi gabungan dari monitoring, SOP/rule engine, dan machine learning.
+
+Butuh token:
+Ya.
+
+Endpoint:
+- GET /api/best-practice-recommendations
+- GET /api/best-practice-recommendations/latest
+- GET /api/best-practice-recommendations/summary
+- GET /api/best-practice-recommendations/{id}
+- PUT /api/best-practice-recommendations/{id}/acknowledge
+- PUT /api/best-practice-recommendations/{id}/resolve
+- PUT /api/best-practice-recommendations/{id}/dismiss
+- GET /api/best-practice-recommendations/{id}/ai-explanations
+- POST /api/best-practice-recommendations/{id}/ai-explanations/run
+
+Contoh list best practice recommendations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations?page=1&per_page=10&status=open&priority=high
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, open, acknowledged, resolved, dismissed.
+- priority: opsional, low, medium, high, critical.
+- category: opsional.
+- area: opsional.
+- asset: opsional.
+- parameter: opsional.
+- source_type: opsional.
+Body:
+Tidak perlu.
+
+Contoh latest best practice recommendations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/latest?limit=10
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- limit: opsional, maksimal 50.
+Body:
+Tidak perlu.
+
+Contoh summary best practice recommendations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/summary
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh detail best practice recommendation:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh acknowledge best practice recommendation:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/acknowledge
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh resolve best practice recommendation:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/resolve
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh dismiss best practice recommendation:
+Method: PUT
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/dismiss
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body:
+Tidak perlu.
+
+Contoh list template/AI explanations:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/ai-explanations?status=completed
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- page: opsional.
+- per_page: opsional, maksimal 100.
+- status: opsional, pending, running, completed, failed.
+Body:
+Tidak perlu.
+
+Contoh request AI Agent explanation:
+Method: POST
+URL: https://wtpkpapi.citasys.net/api/best-practice-recommendations/1/ai-explanations/run
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+Body raw JSON:
+{
+  "language": "id",
+  "audience": "operator",
+  "force": false
+}
+Catatan:
+Endpoint POST ini hanya aktif jika BEST_PRACTICE_AI_AGENT_ENABLED=true. Untuk default guidance tanpa AI token, gunakan hasil Template Explanation Provider dari endpoint GET.
+
+
+18. ML DASHBOARD CHART DATA
+
+Kegunaan:
+Mengambil semua data chart dashboard dari program machine learning dalam satu endpoint.
+
+Butuh token:
+Ya.
+
+Endpoint:
+- GET /api/ml/dashboard/chart-data
+
+Contoh dashboard semua chart:
+Method: GET
+URL: https://wtpkpapi.citasys.net/api/ml/dashboard/chart-data?date_from=2026-05-01&date_to=2026-05-31&status=open
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+Query params:
+- date_from: opsional, format YYYY-MM-DD.
+- date_to: opsional, format YYYY-MM-DD.
+- area: opsional.
+- asset: opsional.
+- parameter: opsional.
+- priority: opsional, low, medium, high, critical.
+- category: opsional, data_quality, process_anomaly, predictive_alert, process_correlation, maintenance_health.
+- status: opsional, open, acknowledged, resolved, dismissed. Default open untuk recommendation feed.
+- limit: opsional, default 100, maksimal 500.
+- recommendation_limit: opsional, default 20, maksimal 100.
+Body:
+Tidak perlu.
+
+Chart yang dikembalikan:
+- anomaly_detection: line_anomaly.
+- predictive_alert: forecast_threshold.
+- process_correlation: scatter_correlation.
+- maintenance_health: maintenance_health.

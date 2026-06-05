@@ -1,0 +1,60 @@
+LOG SHEET WTP API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wtp
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/wtp
+- GET /api/log-sheets/wtp/{id}
+- POST /api/log-sheets/wtp
+- PUT /api/log-sheets/wtp/{id}
+- DELETE /api/log-sheets/wtp/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- shift: optional, Shift Pagi, Shift Siang, Shift Malam
+- lokasi: optional, must exist in master_locations.location_code
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13 08:00:00",
+  "shift": "Shift 1",
+  "lokasi": "LOC001",
+  "ph": 7.1,
+  "cond": 12.3,
+  "tds": 10.2,
+  "p_alk": 1.2,
+  "m_alk": 2.3,
+  "th": 3.4,
+  "sio2": 4.5,
+  "po4": 0.5,
+  "frc": 0.3,
+  "turbidity": 1.1
+}
+
+Update body example:
+{
+  "shift": "Shift 2",
+  "ph": 7.2,
+  "cond": 13.1
+}
+
+Notes:
+- lokasi is required for create.
+- operator_name is filled from the logged-in user's full_name.
+- Shift 1, Shift 2, and Shift 3 are stored as Shift Pagi, Shift Siang, and Shift Malam.
+- GET list/detail includes location_name from master_locations.

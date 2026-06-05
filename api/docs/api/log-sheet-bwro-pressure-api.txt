@@ -1,0 +1,52 @@
+LOG SHEET BWRO PRESSURE API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/bwro-pressure
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/bwro-pressure
+- GET /api/log-sheets/bwro-pressure/{id}
+- POST /api/log-sheets/bwro-pressure
+- PUT /api/log-sheets/bwro-pressure/{id}
+- DELETE /api/log-sheets/bwro-pressure/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- location_code: optional, must exist in master_locations.location_code
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "location_code": "LOC001",
+  "inlet_pres_1": 1.1,
+  "inlet_pres_2": 1.2,
+  "outlet_pres": 1,
+  "delta_p": 0.1,
+  "prod_pres": 2.1,
+  "reject_m3": 4.1,
+  "permit_m3": 5.1
+}
+
+Update body example:
+{
+  "delta_p": 0.2,
+  "permit_m3": 5.5
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.

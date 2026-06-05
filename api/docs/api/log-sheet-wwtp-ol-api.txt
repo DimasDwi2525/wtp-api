@@ -1,0 +1,51 @@
+LOG SHEET WWTP O/L API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/wwtp-ol
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/wwtp-ol
+- GET /api/log-sheets/wwtp-ol/{id}
+- POST /api/log-sheets/wwtp-ol
+- PUT /api/log-sheets/wwtp-ol/{id}
+- DELETE /api/log-sheets/wwtp-ol/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- unit_name: optional
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "unit_name": "LOC029",
+  "cu": 1.2,
+  "zn": 2.3,
+  "cr": 3.4,
+  "tss": 4.5,
+  "fe": 5.6,
+  "po5": 6.7
+}
+
+Update body example:
+{
+  "cu": 1.4,
+  "tss": 4.8
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.

@@ -1,0 +1,71 @@
+LOG SHEET WATER PRODUCTION API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/water-production
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/water-production
+- GET /api/log-sheets/water-production/{id}
+- POST /api/log-sheets/water-production
+- PUT /api/log-sheets/water-production/{id}
+- DELETE /api/log-sheets/water-production/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- shift: optional, Shift Pagi, Shift Siang, Shift Malam
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13 08:00:00",
+  "shift": "Shift 1",
+  "dm_prod": 10,
+  "dm_cons": 11,
+  "dm_stock_mtr": 12,
+  "dm_stock_m3_calc": 13,
+  "dm_stock_m3_actual": 14,
+  "drain_to_deaerator": 15,
+  "fresh_prod": 16,
+  "fresh_cons": 17,
+  "fresh_stock_mtr": 18,
+  "fresh_stock_m3": 19,
+  "raw_cons_wtp": 20,
+  "rw_storage_mtr": 21,
+  "rw_storage_m3": 22,
+  "aux_ct_basin_mtr": 23,
+  "aux_ct_basin_m3": 24,
+  "main_ct_basin_mtr": 25,
+  "main_ct_basin_m3": 26,
+  "drain_tank_mtr": 27,
+  "drain_tank_m3": 28,
+  "deaerator_mm": 29,
+  "deaerator_m3": 30,
+  "input_time_dm": "2026-05-13 08:00:00",
+  "input_time_fw": "2026-05-13 08:00:00",
+  "input_time_ro": "2026-05-13 08:00:00",
+  "input_time_other": "2026-05-13 08:00:00"
+}
+
+Update body example:
+{
+  "shift": "Shift 2",
+  "dm_prod": 10.5,
+  "raw_cons_wtp": 20.5
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.
+- Shift 1, Shift 2, and Shift 3 are stored as Shift Pagi, Shift Siang, and Shift Malam.

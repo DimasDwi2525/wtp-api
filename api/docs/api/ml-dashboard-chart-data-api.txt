@@ -1,0 +1,111 @@
+ML DASHBOARD CHART DATA API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Tujuan:
+Endpoint ini digunakan frontend untuk menampilkan dashboard chart gabungan dari program machine learning:
+- Anomaly Detection
+- Predictive Alert
+- Process Correlation Optimizer
+- Predictive Maintenance & Health
+
+Auth:
+Endpoint membutuhkan JWT.
+
+Default headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+
+1. ML DASHBOARD CHART DATA
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/ml/dashboard/chart-data
+
+Query params:
+- date_from: opsional, format YYYY-MM-DD.
+- date_to: opsional, format YYYY-MM-DD.
+- area: opsional.
+- asset: opsional.
+- parameter: opsional.
+- priority: opsional, low, medium, high, critical.
+- category: opsional, data_quality, process_anomaly, predictive_alert, process_correlation, maintenance_health.
+- status: opsional, open, acknowledged, resolved, dismissed. Default open untuk recommendation feed.
+- limit: opsional, default 100, maksimal 500. Dipakai untuk jumlah ML prediction yang dibaca.
+- recommendation_limit: opsional, default 20, maksimal 100. Dipakai untuk jumlah recommendation feed.
+
+Contoh:
+GET https://wtpkpapi.citasys.net/api/ml/dashboard/chart-data?date_from=2026-05-01&date_to=2026-05-31&priority=high
+
+Body:
+Tidak perlu.
+
+
+RESPONSE DATA STRUCTURE
+
+data.summary:
+Ringkasan jumlah data ML dan recommendation.
+
+Field:
+- total_ml_predictions
+- total_recommendations
+- critical
+- high
+- anomaly_count
+- predictive_alert_count
+- process_correlation_count
+- maintenance_risk_count
+
+data.charts:
+Berisi 4 panel chart.
+
+Chart anomaly_detection:
+- chart_type: line_anomaly
+- series[0].data berisi titik anomali.
+
+Chart predictive_alert:
+- chart_type: forecast_threshold
+- series Actual dan Projected.
+
+Chart process_correlation:
+- chart_type: scatter_correlation
+- series correlation score.
+
+Chart maintenance_health:
+- chart_type: maintenance_health
+- series health score.
+- bands berisi range critical/high/medium/low/normal.
+
+data.recommendations:
+Feed problem, suggestion, operator steps, dan safety note untuk dashboard.
+
+Field recommendation feed:
+- id
+- priority
+- category
+- area
+- asset
+- parameter
+- issue
+- problem
+- suggestion
+- operator_steps
+- safety_note
+- status
+- created_at
+
+
+CATATAN FRONTEND
+
+Endpoint ini adalah endpoint utama untuk halaman dashboard semua chart.
+
+Gunakan:
+GET /api/ml/dashboard/chart-data
+
+Jangan gunakan endpoint detail per recommendation jika tujuan UI adalah dashboard semua chart.
+
+Endpoint detail per recommendation bisa dibuat nanti jika user klik satu chart atau satu recommendation untuk drilldown.

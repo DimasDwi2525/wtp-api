@@ -1,0 +1,14 @@
+Context:
+Saat verifikasi fitur Hybrid AI Monitoring, command `php artisan test` gagal dengan error `could not find driver` karena PHP CLI lokal belum mengaktifkan driver SQLite.
+
+Finding:
+Runtime aplikasi tetap ditargetkan ke PostgreSQL. SQLite hanya dipakai oleh `phpunit.xml` sebagai database test in-memory.
+
+Resolution:
+Test bisa dijalankan tanpa mengubah environment dengan command:
+php -d extension=pdo_sqlite -d extension=sqlite3 vendor\bin\phpunit
+
+Notes:
+- Jangan mengubah DB_CONNECTION production/local hanya untuk menyelesaikan test.
+- Migration fitur monitoring harus tetap kompatibel dengan PostgreSQL.
+- Untuk production PostgreSQL, gunakan `php artisan migrate` seperti biasa.

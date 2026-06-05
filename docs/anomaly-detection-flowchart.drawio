@@ -1,0 +1,174 @@
+<mxfile host="app.diagrams.net" modified="2026-05-27T02:39:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="anomaly-detection-flowchart" name="Anomaly Detection ML Flowchart">
+    <mxGraphModel dx="1422" dy="794" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="1654" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Machine Learning Anomaly Detection Flowchart" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#1F2937;" vertex="1" parent="1">
+          <mxGeometry x="225" y="40" width="720" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="start" value="Start" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="110" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="load-data" value="Load Data&#xa;Sensor logs / transaction data / system metrics" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="220" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="validate-data" value="Validate Data&#xa;Check schema, missing values, duplicates, invalid ranges" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="330" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="data-valid" value="Data valid?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="510" y="450" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="clean-log" value="Clean / Impute / Log issue&#xa;Fix data quality problem or request correction" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="755" y="460" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="preprocess" value="Preprocess Data&#xa;Scale numeric values, encode categories, normalize timestamp" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="590" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="feature" value="Feature Engineering&#xa;Rolling mean, standard deviation, lag, rate of change" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="710" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="split" value="Split Dataset&#xa;Training data and validation / test data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="830" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="Train Anomaly Detection Model&#xa;Isolation Forest / One-Class SVM / Autoencoder" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="940" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="evaluate" value="Evaluate Model&#xa;Precision, recall, F1 score, false positive rate" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1060" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="good-model" value="Model acceptable?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1180" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="tune" value="Tune Model / Threshold&#xa;Adjust hyperparameters and anomaly threshold" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="755" y="1190" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="deploy" value="Deploy Model&#xa;Batch job or real-time inference service" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1320" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="new-data" value="Receive New Data" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1430" width="260" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="score" value="Calculate Anomaly Score&#xa;Predict normal / anomaly label" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1530" width="260" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="is-anomaly" value="Anomaly detected?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="500" y="1640" width="170" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="normal-result" value="Store Normal Result&#xa;Save score and status for monitoring" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="175" y="1650" width="240" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="alert" value="Generate Alert / Report&#xa;Notify operator, create ticket, mark priority" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F8CECC;strokeColor=#B85450;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="755" y="1650" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="investigate" value="Human Review&#xa;Confirm true anomaly or false positive" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="755" y="1770" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="feedback" value="Feedback Loop&#xa;Add labels and retraining candidates" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#E1D5E7;strokeColor=#9673A6;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="1880" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="monitor" value="Monitor Performance&#xa;Track drift, alert volume, retrain schedule" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="455" y="2000" width="260" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="end" value="End" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;fillColor=#D5E8D4;strokeColor=#82B366;fontSize=14;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="520" y="2120" width="130" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Legend: Blue = data/inference process | Purple = preparation | Green = model step | Yellow = decision | Red = anomaly/error action | Orange = review/tuning" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fillColor=#F5F5F5;strokeColor=#666666;fontSize=12;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="210" y="2240" width="750" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="start" target="load-data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="load-data" target="validate-data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="validate-data" target="data-valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="No" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="data-valid" target="clean-log">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="Retry" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="clean-log" target="validate-data">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="370" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Yes" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="data-valid" target="preprocess">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="preprocess" target="feature">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="feature" target="split">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="split" target="train">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="train" target="evaluate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="evaluate" target="good-model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="No" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="good-model" target="tune">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="Retrain" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="tune" target="train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="980" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="Yes" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="good-model" target="deploy">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="deploy" target="new-data">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="new-data" target="score">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="score" target="is-anomaly">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="No" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="is-anomaly" target="normal-result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="Yes" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="is-anomaly" target="alert">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="alert" target="investigate">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="investigate" target="feedback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="normal-result" target="monitor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="295" y="2040" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="feedback" target="monitor">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="" style="endArrow=block;html=1;rounded=0;strokeWidth=2;" edge="1" parent="1" source="monitor" target="end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="Scheduled retraining" style="endArrow=block;html=1;rounded=0;strokeWidth=2;dashed=1;" edge="1" parent="1" source="feedback" target="feature">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="85" y="1920" />
+              <mxPoint x="85" y="750" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,53 @@
+LOG SHEET RO PUMP RUNNING HOURS API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/ro-pump-running-hours
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/ro-pump-running-hours
+- GET /api/log-sheets/ro-pump-running-hours/{id}
+- POST /api/log-sheets/ro-pump-running-hours
+- PUT /api/log-sheets/ro-pump-running-hours/{id}
+- DELETE /api/log-sheets/ro-pump-running-hours/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "intake_val": "OPEN",
+  "mmf_bw": 10,
+  "mmf_fp": 11,
+  "dtr_dea": 12,
+  "dtr_drain": 13,
+  "swro1_hp1": 14,
+  "swro2_hp2": 15,
+  "acw_val": 16,
+  "raw_tr": "RAW-1",
+  "mcw_val": "MCW-1"
+}
+
+Update body example:
+{
+  "mmf_bw": 10.5,
+  "intake_val": "CLOSE"
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.

@@ -1,0 +1,22 @@
+ML Service Python Module Path
+
+Context:
+Running this command from the Laravel root `api` folder fails:
+
+python -m app.predict.run_anomaly_detection --date 2025-01-01
+
+Error:
+ModuleNotFoundError: No module named 'app.predict'
+
+Cause:
+The ML package lives in `api/wtp-ml-service/app`, while the Laravel project also has `api/app`.
+When the command is run from `api`, Python sees Laravel's `app` folder first instead of the ML service package.
+
+Fix:
+Run the command from the ML service folder:
+
+cd C:\Users\dwid4\Documents\project\wtpkp-api\api\wtp-ml-service
+python -m app.predict.run_anomaly_detection --date 2025-01-01
+
+Alternative:
+From the Laravel root, set PYTHONPATH to the ML service folder before running the module.

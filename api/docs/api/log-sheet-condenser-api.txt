@@ -1,0 +1,58 @@
+LOG SHEET CONDENSER API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/condenser
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/condenser
+- GET /api/log-sheets/condenser/{id}
+- POST /api/log-sheets/condenser
+- PUT /api/log-sheets/condenser/{id}
+- DELETE /api/log-sheets/condenser/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- unit_name: optional
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "unit_name": "UNIT 1",
+  "inlet_pres": 1.1,
+  "outlet_pres": 1,
+  "delta_p": 0.1,
+  "approach_mcw": 2.2,
+  "range_mcw": 3.3,
+  "inlet_temp": 30.1,
+  "outlet_temp": 32.1,
+  "delta_t": 2,
+  "vacuum_pres": 0.8,
+  "acw_in_temp": 29.1,
+  "acw_out_temp": 31.1,
+  "acw_range": 2,
+  "acw_approach": 1.5
+}
+
+Update body example:
+{
+  "delta_p": 0.2,
+  "vacuum_pres": 0.7
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.

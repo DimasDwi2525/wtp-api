@@ -1,0 +1,16 @@
+ML Baseline Schema Column Check
+
+Context:
+While checking PostgreSQL data readiness for anomaly detection baseline training, an ad-hoc query tried to count WTP parameters including `frc` and `turbidity`.
+
+Error:
+SQLSTATE[42703]: Undefined column: column "frc" does not exist
+
+Cause:
+The current PostgreSQL table `log_sheet_wtp` does not contain `frc` or `turbidity` columns, even though some documentation/resource lists mention those parameters.
+
+Fix:
+Before running parameter-wide baseline checks, inspect `information_schema.columns` or use application metadata so the query only counts columns that exist in the selected source table.
+
+Impact:
+The current Python ML service is safe because `buildParameterRecords()` uses `row.get(parameter)`, so missing columns are skipped instead of causing runtime errors.

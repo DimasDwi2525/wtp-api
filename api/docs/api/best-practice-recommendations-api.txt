@@ -1,0 +1,190 @@
+BEST PRACTICE RECOMMENDATIONS API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Tujuan:
+Endpoint ini digunakan dashboard untuk membaca dan mengelola rekomendasi gabungan dari SOP Rule Engine, Recommendation Rules, dan Machine Learning.
+
+Auth:
+Semua endpoint membutuhkan JWT.
+
+Default headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Default headers untuk PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+
+1. LIST BEST PRACTICE RECOMMENDATIONS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations
+
+Query params:
+- page: opsional, integer, minimal 1.
+- per_page: opsional, integer, maksimal 100.
+- status: opsional, open, acknowledged, resolved, dismissed.
+- priority: opsional, low, medium, high, critical.
+- category: opsional, contoh data_quality, predictive_alert, maintenance_health.
+- area: opsional.
+- asset: opsional.
+- parameter: opsional.
+- source_type: opsional, monitoring_event, recommendation_result, ml_prediction.
+- date_from: opsional, format YYYY-MM-DD.
+- date_to: opsional, format YYYY-MM-DD.
+
+Contoh:
+GET https://wtpkpapi.citasys.net/api/best-practice-recommendations?page=1&per_page=10&status=open&priority=high
+
+Body:
+Tidak perlu.
+
+
+2. LATEST BEST PRACTICE RECOMMENDATIONS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/latest
+
+Query params:
+- limit: opsional, default 10, maksimal 100.
+- status: opsional, default open.
+- priority: opsional, low, medium, high, critical.
+- category: opsional.
+
+Contoh:
+GET https://wtpkpapi.citasys.net/api/best-practice-recommendations/latest?limit=5&category=data_quality
+
+Body:
+Tidak perlu.
+
+
+3. BEST PRACTICE RECOMMENDATIONS SUMMARY
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/summary
+
+Kegunaan:
+Mengambil ringkasan jumlah rekomendasi berdasarkan status, priority, dan category.
+
+Body:
+Tidak perlu.
+
+
+4. DETAIL BEST PRACTICE RECOMMENDATION
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}
+
+Contoh:
+GET https://wtpkpapi.citasys.net/api/best-practice-recommendations/1
+
+Body:
+Tidak perlu.
+
+
+5. ACKNOWLEDGE BEST PRACTICE RECOMMENDATION
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}/acknowledge
+
+Kegunaan:
+Menandai rekomendasi sudah dilihat/dikonfirmasi awal oleh user.
+
+Body:
+Tidak perlu.
+
+Catatan:
+acknowledged_by diambil dari user JWT, bukan request body.
+
+
+6. RESOLVE BEST PRACTICE RECOMMENDATION
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}/resolve
+
+Kegunaan:
+Menandai rekomendasi sudah diselesaikan.
+
+Body:
+Tidak perlu.
+
+Catatan:
+resolved_by diambil dari user JWT, bukan request body.
+
+
+7. DISMISS BEST PRACTICE RECOMMENDATION
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/best-practice-recommendations/{id}/dismiss
+
+Kegunaan:
+Menandai rekomendasi sebagai tidak relevan atau false alarm.
+
+Body:
+Tidak perlu.
+
+Catatan:
+resolved_by dan resolved_at dipakai sebagai metadata penutupan rekomendasi.
+
+
+STATUS
+
+open:
+Rekomendasi baru dan belum ditindaklanjuti.
+
+acknowledged:
+Rekomendasi sudah dilihat/dikonfirmasi awal.
+
+resolved:
+Rekomendasi sudah diselesaikan.
+
+dismissed:
+Rekomendasi dianggap tidak relevan atau false alarm.
+
+
+CATEGORY AWAL
+
+- compliance
+- data_quality
+- best_practice
+- process_anomaly
+- predictive_alert
+- process_correlation
+- maintenance_health
+
+
+COMMAND GENERATE DATA
+
+Sebelum endpoint menampilkan data, generate rekomendasi dengan command:
+
+php artisan best-practice:generate-recommendations
+
+Contoh:
+
+php artisan best-practice:generate-recommendations --source=ml
+php artisan best-practice:generate-recommendations --source=all --date=2026-05-27

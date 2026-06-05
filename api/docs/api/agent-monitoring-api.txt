@@ -1,0 +1,465 @@
+AGENT HYBRID MONITORING API
+
+Base URL:
+https://wtpkpapi.citasys.net
+
+Default headers untuk request JSON:
+Accept: application/json
+Content-Type: application/json
+
+Header tambahan:
+Authorization: Bearer <token>
+
+Catatan:
+- Endpoint ini memakai hybrid monitoring.
+- Realtime anomaly detection dilakukan oleh rule engine Laravel saat data logsheet dibuat atau diupdate.
+- Endpoint Run AI Analysis hanya membuat request analisa. Endpoint ini tidak memanggil AI langsung dari request frontend.
+- List endpoint selalu pagination.
+- Query pagination umum: page dan per_page.
+- Maksimal per_page adalah 100.
+
+
+1. LIST MONITORING EVENTS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/monitoring/events?page=1&per_page=10
+
+Kegunaan:
+Melihat anomaly/compliance event yang dibuat oleh realtime rule engine.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- page: opsional, contoh 1.
+- per_page: opsional, contoh 10.
+- status: opsional, normal, warning, critical, missing, outlier.
+- severity: opsional, low, medium, high, critical.
+- area: opsional, contoh DM WATER.
+- parameter: opsional, contoh ph.
+- date_from: opsional, format YYYY-MM-DD.
+- date_to: opsional, format YYYY-MM-DD.
+- is_acknowledged: opsional, true atau false.
+
+Body:
+Tidak perlu.
+
+
+2. LATEST MONITORING EVENTS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/monitoring/events/latest
+
+Kegunaan:
+Melihat 10 monitoring event terbaru.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+3. MONITORING EVENTS SUMMARY
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/monitoring/events/summary
+
+Kegunaan:
+Melihat jumlah event per status untuk ringkasan dashboard.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+4. ACKNOWLEDGE MONITORING EVENT
+
+Method:
+PUT
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/monitoring/events/1/acknowledge
+
+Kegunaan:
+Menandai monitoring event sudah dilihat atau ditindaklanjuti user.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+5. LIST AGENT REPORTS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/reports?page=1&per_page=10
+
+Kegunaan:
+Melihat hasil AI analysis yang sudah tersimpan.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- page: opsional, contoh 1.
+- per_page: opsional, contoh 10.
+- report_type: opsional, contoh daily.
+- status: opsional, normal, warning, critical.
+- period_start: opsional, format YYYY-MM-DD.
+- period_end: opsional, format YYYY-MM-DD.
+
+Body:
+Tidak perlu.
+
+
+6. CREATE AGENT REPORT
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/reports
+
+Kegunaan:
+Menyimpan hasil analisa dari orchestrator atau agent eksternal.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body raw JSON:
+{
+  "report_type": "daily",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-01",
+  "status": "warning",
+  "summary": "Beberapa parameter membutuhkan review.",
+  "payload_json": {
+    "findings": [],
+    "recommended_actions": []
+  },
+  "data_hash": "optional-hash",
+  "generated_by": "codex",
+  "generated_at": "2026-05-25 14:00:00"
+}
+
+Rules:
+- report_type wajib.
+- period_start wajib, format tanggal.
+- period_end wajib, format tanggal dan tidak boleh sebelum period_start.
+- status wajib, normal, warning, atau critical.
+- summary wajib.
+- generated_by wajib, manual, scheduler, critical_trigger, atau codex.
+
+
+7. LATEST AGENT REPORT
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/reports/latest
+
+Kegunaan:
+Melihat report analisa terbaru.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+8. DETAIL AGENT REPORT
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/reports/1
+
+Kegunaan:
+Melihat detail satu report analisa.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+9. LIST AGENT MEMORIES
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/memories?page=1&per_page=10
+
+Kegunaan:
+Melihat memory agent yang tersimpan.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- page: opsional, contoh 1.
+- per_page: opsional, contoh 10.
+- memory_type: opsional, rule, observation, preference, process_note.
+- memory_key: opsional.
+
+Body:
+Tidak perlu.
+
+
+10. CREATE AGENT MEMORY
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/memories
+
+Kegunaan:
+Menyimpan memory dari agent eksternal.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body raw JSON:
+{
+  "memory_key": "boiler_silica_watch",
+  "memory_type": "observation",
+  "content": "Silica trend should be watched closely during boiler risk analysis.",
+  "metadata_json": {
+    "area": "Boiler"
+  }
+}
+
+Rules:
+- memory_key wajib.
+- memory_type wajib, rule, observation, preference, atau process_note.
+- content wajib.
+
+
+11. AGENT HEALTH SUMMARY
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/health-summary
+
+Kegunaan:
+Mengambil ringkasan dashboard hybrid monitoring.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+12. REQUEST AI ANALYSIS
+
+Method:
+POST
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/analysis/run
+
+Kegunaan:
+Membuat request analisa AI manual/scheduler/critical trigger tanpa memanggil AI langsung dari frontend.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body raw JSON:
+{
+  "report_type": "daily",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-01",
+  "mode": "manual"
+}
+
+Body raw JSON dengan force rerun:
+{
+  "report_type": "daily",
+  "period_start": "2025-01-01",
+  "period_end": "2025-01-01",
+  "mode": "manual",
+  "force_rerun": true
+}
+
+Rules:
+- report_type wajib, daily, monthly, yearly, shift, atau critical_incident.
+- period_start wajib, format tanggal.
+- period_end wajib, format tanggal dan tidak boleh sebelum period_start.
+- mode opsional, manual, scheduler, atau critical_trigger. Default manual.
+- force_rerun opsional, true atau false.
+
+
+13. LIST ANALYSIS REQUESTS
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/analysis/requests?page=1&per_page=10&status=pending
+
+Kegunaan:
+Melihat status request AI analysis.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+- page: opsional, contoh 1.
+- per_page: opsional, contoh 10.
+- status: opsional, pending, running, completed, failed, cancelled.
+- report_type: opsional, daily, monthly, yearly, shift, critical_incident.
+
+Body:
+Tidak perlu.
+
+
+14. DETAIL ANALYSIS REQUEST
+
+Method:
+GET
+
+URL:
+https://wtpkpapi.citasys.net/api/agent/analysis/requests/1
+
+Kegunaan:
+Melihat detail status satu request AI analysis.
+
+Butuh token:
+Ya.
+
+Headers:
+Accept: application/json
+Authorization: Bearer <token>
+
+Query params:
+Tidak perlu.
+
+Body:
+Tidak perlu.
+
+
+15. PROCESS ANALYSIS REQUESTS WORKER
+
+Command:
+php artisan agent:process-analysis-requests
+
+Kegunaan:
+Memproses request AI analysis pending secara async di backend.
+
+Options:
+- --limit=5 untuk membatasi jumlah request per run.
+- --id=123 untuk memproses satu request tertentu.
+- --force untuk tetap panggil OpenAI meskipun data_hash sudah punya report matching.
+
+Catatan:
+- Command ini dijalankan oleh scheduler, queue, cron, atau manual admin.
+- Command membutuhkan OPENAI_API_KEY di environment.
+- Command tidak dipanggil langsung oleh frontend.

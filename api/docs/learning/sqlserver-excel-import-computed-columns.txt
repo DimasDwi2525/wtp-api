@@ -1,0 +1,25 @@
+SQL Server Excel import: computed columns
+
+Date: 2026-05-28
+
+Context:
+- Importing "Resume Monthly Report For Water Quantity and Quality MAY -2026 (23).xlsx" into POWER_PLANT_DB.
+- The coal sieve table is exposed to Laravel as log_sheet_coal_sieve, backed by legacy table LogSheet_Coal_Sieve.
+
+Issue:
+- Upsert failed when writing total_percentage.
+- SQL Server error:
+  "The column \"Total_Percentage\" cannot be modified because it is either a computed column or is the result of a UNION operator."
+
+Finding:
+- LogSheet_Coal_Sieve.Total_Percentage is a computed column.
+- It must be read from SQL Server, not inserted or updated by importer scripts.
+
+Fix:
+- Exclude total_percentage from INSERT, UPDATE, and MERGE column lists.
+- Upsert only these source fields:
+  log_date, input_time, operator_name, size_above_10mm, size_6mm_10mm, size_4mm_6mm, size_below_4mm.
+
+Verification:
+- Upsert succeeded after excluding total_percentage.
+- Querying log_sheet_coal_sieve still returns total_percentage because SQL Server computes it.

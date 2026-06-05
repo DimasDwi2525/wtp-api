@@ -1,0 +1,63 @@
+LOG SHEET CHEMICAL USAGE API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/chemical-usage
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/chemical-usage
+- GET /api/log-sheets/chemical-usage/{id}
+- POST /api/log-sheets/chemical-usage
+- PUT /api/log-sheets/chemical-usage/{id}
+- DELETE /api/log-sheets/chemical-usage/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "pac": 10.5,
+  "poly": 2.25,
+  "bio_pre": 1,
+  "bio_ro": 1,
+  "cl2_sgr": 1,
+  "ro_ant": 1,
+  "naoh": 1,
+  "hcl": 1,
+  "tsp": 1,
+  "o2_sgr": 1,
+  "nh3": 1,
+  "biocide": 1,
+  "bio_acw_kgs": 1,
+  "tsp_acw_kgs": 1,
+  "naoh_acw_kgs": 1,
+  "bio_mcw_kgs": 1,
+  "ctscale_mcw_kgs": 1,
+  "pac_wwtp_kgs": 1,
+  "poly_wwtp_kgs": 1,
+  "bio_wwtp_kgs": 1
+}
+
+Update body example:
+{
+  "pac": 11,
+  "poly": 2.5
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.

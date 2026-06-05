@@ -1,0 +1,49 @@
+LOG SHEET MB RUNNING DATA API
+
+Base URL:
+https://wtpkpapi.citasys.net/api/log-sheets/mb-running-data
+
+Authentication:
+Authorization: Bearer <token>
+
+Headers for GET and DELETE:
+Accept: application/json
+
+Headers for POST and PUT:
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer <token>
+
+Endpoints:
+- GET /api/log-sheets/mb-running-data
+- GET /api/log-sheets/mb-running-data/{id}
+- POST /api/log-sheets/mb-running-data
+- PUT /api/log-sheets/mb-running-data/{id}
+- DELETE /api/log-sheets/mb-running-data/{id}
+
+List query params:
+- page: optional, example 1
+- per_page: optional, max 100
+- log_date: optional, example 2026-05-13
+- operator_name: optional
+
+Create body example:
+{
+  "log_date": "2026-05-13",
+  "input_time": "2026-05-13 08:00:00",
+  "mb_i": 10,
+  "mb_ii": 11,
+  "mb_i_obr_m3": 12,
+  "mb_2_obr_m3": 13,
+  "rg_std_mb": 14,
+  "last_obr_m3": "2026-05-13 08:00"
+}
+
+Update body example:
+{
+  "mb_i": 10.5,
+  "last_obr_m3": "2026-05-13 10:00"
+}
+
+Notes:
+- operator_name is filled from the logged-in user's full_name.
